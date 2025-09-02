@@ -1,3 +1,0 @@
-SOURCE += readToroidalRaw.C
-
-EXE = $(FOAM_USER_APPBIN)/readToroidalRaw

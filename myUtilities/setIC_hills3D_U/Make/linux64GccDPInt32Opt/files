@@ -1,3 +1,0 @@
-SOURCE += setIC_hills3D_U.C
-
-EXE = $(FOAM_USER_APPBIN)/setIC_hills3D_U
