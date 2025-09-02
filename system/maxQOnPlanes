@@ -1,0 +1,254 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+
+
+maxQOnPlanes
+{
+    type            surfaces;
+    libs            (sampling);
+    writeControl    writeTime;
+    writeInterval   5;
+    fields          (Q);
+
+    surfaceFormat    raw;
+    interpolation    true;
+    interpolationScheme  cellPointFace;
+
+    surfaces
+    (
+        plane_0_0_1
+        {   
+            name            plane_0_0_1;
+            type            cuttingPlane;
+            planeType       pointAndNormal;
+            normal            (0 0 1);
+            point           (0 0 0);
+            
+        }
+
+        plane_0_1_0
+        {
+            type            cuttingPlane;
+            name            plane_0_1_0;
+            planeType       pointAndNormal;
+            normal          (0 1 0);
+            point           (0 0 0);
+        }
+
+        plane_0_n1_1
+        {
+            type            cuttingPlane;
+            name            plane_0_n1_1;
+            planeType       pointAndNormal;
+            normal          (0 -1 1);
+            point           (0 0 0);
+        }
+
+        plane_0_1_1
+        {
+            type            cuttingPlane;
+            name            plane_0_1_1;
+            planeType       pointAndNormal;
+            normal          (0 1 1);
+            point           (0 0 0);
+        }
+        plane_0_n2_1
+        {
+            type            cuttingPlane;
+            name            plane_0_n2_1;
+            planeType       pointAndNormal;
+            normal          (0 -2 1);
+            point           (0 0 0);
+
+        }
+        plane_0_2_1
+        {
+            type            cuttingPlane;
+            name            plane_0_2_1;
+            planeType       pointAndNormal;
+            normal          (0 2 1);
+            point           (0 0 0);
+        }
+        plane_0_n1_2
+        {
+            type            cuttingPlane;
+            name            plane_0_n1_2;
+            planeType       pointAndNormal;
+            normal          (0 -1 2);
+            point           (0 0 0);
+        }
+        plane_0_1_2
+        {
+            type            cuttingPlane;
+            name            plane_0_1_2;
+            planeType       pointAndNormal;
+            normal          (0 1 2);
+            point           (0 0 0);
+        }
+        plane_0_3_1
+        {
+            type            cuttingPlane;
+            name            plane_0_3_1;
+            planeType       pointAndNormal;
+            normal          (0 3 1);
+            point           (0 0 0);
+        }
+        plane_0_n3_1
+        {
+            type            cuttingPlane;
+            name            plane_0_n3_1;
+            planeType       pointAndNormal;
+            normal          (0 -3 1);
+            point           (0 0 0);
+        }
+        plane_0_1_3
+        {
+            type            cuttingPlane;
+            name            plane_0_1_3;
+            planeType       pointAndNormal;
+            normal          (0 1 3);
+            point           (0 0 0);
+        }
+        plane_0_n1_3
+        {
+            type            cuttingPlane;
+            name            plane_0_n1_3;
+            planeType       pointAndNormal;
+            normal          (0 -1 3);
+            point           (0 0 0);
+        }
+        plane_0_1_4
+        {
+            type            cuttingPlane;
+            name            plane_0_1_4;
+            planeType       pointAndNormal;
+            normal          (0 1 4);
+            point           (0 0 0);
+        }
+        plane_0_n1_4
+        {
+            type            cuttingPlane;
+            name            plane_0_n1_4;
+            planeType       pointAndNormal;
+            normal          (0 -1 4);
+            point           (0 0 0);
+        }
+        plane_0_4_1
+        {
+            type            cuttingPlane;
+            name            plane_0_4_1;
+            planeType       pointAndNormal;
+            normal          (0 4 1);
+            point           (0 0 0);
+        }
+        plane_0_n4_1
+        {
+            type            cuttingPlane;
+            name            plane_0_n4_1;
+            planeType       pointAndNormal;
+            normal          (0 -4 1);
+            point           (0 0 0);
+        }
+        plane_0_1_5
+        {
+            type            cuttingPlane;
+            name            plane_0_1_5;
+            planeType       pointAndNormal;
+            normal          (0 1 5);
+            point           (0 0 0);
+        }
+        plane_0_n1_5
+        {
+            type            cuttingPlane;
+            name            plane_0_n1_5;
+            planeType       pointAndNormal;
+            normal          (0 -1 5);
+            point           (0 0 0);
+        }
+        plane_0_5_1
+        {
+            type            cuttingPlane;
+            name            plane_0_5_1;
+            planeType       pointAndNormal;
+            normal          (0 5 1);
+            point           (0 0 0);
+        }
+        plane_0_n5_1
+        {
+            type            cuttingPlane;
+            name            plane_0_n5_1;
+            planeType       pointAndNormal;
+            normal          (0 -5 1);
+            point           (0 0 0);
+        }
+        plane_0_1_6
+        {
+            type            cuttingPlane;
+            name            plane_0_1_6;
+            planeType       pointAndNormal;
+            normal          (0 1 6);
+            point           (0 0 0);
+        }
+        plane_0_n1_6
+        {
+            type            cuttingPlane;
+            name            plane_0_n1_6;
+            planeType       pointAndNormal;
+            normal          (0 -1 6);
+            point           (0 0 0);
+        }
+        plane_0_6_1
+        {
+            type            cuttingPlane;
+            name            plane_0_6_1;
+            planeType       pointAndNormal;
+            normal          (0 6 1);
+            point           (0 0 0);
+        }
+        plane_0_n6_1
+        {
+            type            cuttingPlane;
+            name            plane_0_n6_1;
+            planeType       pointAndNormal;
+            normal          (0 -6 1);
+            point           (0 0 0);
+        }
+        plane_0_1_7
+        {
+            type            cuttingPlane;
+            name            plane_0_1_7;
+            planeType       pointAndNormal;
+            normal          (0 1 7);
+            point           (0 0 0);
+        }
+        plane_0_n1_7
+        {
+            type            cuttingPlane;
+            name            plane_0_n1_7;
+            planeType       pointAndNormal;
+            normal          (0 -1 7);
+            point           (0 0 0);
+        }
+        plane_0_7_1
+        {
+            type            cuttingPlane;
+            name            plane_0_7_1;
+            planeType       pointAndNormal;
+            normal          (0 7 1);
+            point           (0 0 0);
+        }
+        plane_0_n7_1
+        {
+            type            cuttingPlane;
+            name            plane_0_n7_1;
+            planeType       pointAndNormal;
+            normal          (0 -7 1);
+            point           (0 0 0);
+        }
+    );
+}

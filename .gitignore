@@ -1,0 +1,30 @@
+# Python virtual environment
+pytools/venv/
+*.pyc
+__pycache__/
+
+# OpenFOAM compiled binaries and build files
+*/Make/linux*/
+*.o
+*.dep
+
+# OpenFOAM solution files (usually regenerated)
+*/postProcessing/
+*/dynamicCode/
+processor*/
+
+# Windows Zone.Identifier files
+*:Zone.Identifier
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
