@@ -251,6 +251,12 @@ int main(int argc, char *argv[])
     const word pPath = args.optionFound("phi") ? args["phi"] : "phi.raw";
     const word uPath = args.optionFound("U") ? args["U"] : "U.raw";
 
+    
+    // Define perturbation parameters here:
+    const scalar eps = 0.05 * 0.02;        // amplitude of radial perturbation (meters), the latter is the physical length scale
+    const label m = 7;             // number of periods around (integer)
+    const scalar phaseShift = 7.5 * M_PI / 180.0; // phase shift in radians (7.5 degrees converted)
+
     // Read axes
     label NxA=0, NyA=0, NpA=0;
     List<scalar> X = readAxisRaw(xPath, NxA);
@@ -340,6 +346,13 @@ int main(int argc, char *argv[])
         scalar PHIq = ::atan2(c.z(), c.y());  // radians, range (-π, π]
         if (PHIq < 0.0) PHIq += M_PI;                   // map to [0, π]
 
+        // add perturbation on Yq
+        const scalar deltaR = eps * std::cos(m * PHIq + phaseShift);
+
+        // offset Yq by deltaR
+        const scalar Yq_orig = Yq;
+        const scalar Yq_pert = Yq_orig + deltaR;
+
         // Map to [0, π] storage if needed:
         // for half-ring storage: shift negative to [0, π] by reflection or clamp.
         // // Here we clamp to [phiMin, phiMax].
@@ -348,7 +361,7 @@ int main(int argc, char *argv[])
 
         // // (Optional) clamp X,Y to axis range (extrapolation becomes nearest)
         const scalar Xqc = min(max(Xq, X[0]), X[Nx-1]);
-        const scalar Yqc = min(max(Yq, Y[0]), Y[Ny-1]);
+        const scalar Yqc = min(max(Yq_pert, Y[0]), Y[Ny-1]);
         // if (Xqc != Xq) ++nClampedX;
         // if (Yqc != Yq) ++nClampedY;
 
